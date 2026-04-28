@@ -16,6 +16,7 @@ import ScrollProgress from './components/ui/ScrollProgress'
 import CustomCursor from './components/ui/CustomCursor'
 import BackToTop from './components/ui/BackToTop'
 import LoadingScreen from './components/ui/LoadingScreen'
+import ErrorBoundary from './components/ui/ErrorBoundary'
 
 function LenisProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<{ lenis?: ReturnType<typeof useLenis> }>({})
@@ -59,25 +60,31 @@ export default function App() {
             lerp: 0.08,
             duration: 1.2,
             autoRaf: false,
+            syncTouch: true,
           }}
         >
           <LenisProvider>
-            <main className="overflow-x-hidden w-full max-w-full bg-warm-cream dark:bg-oled-black transition-colors duration-500">
-              <CustomCursor />
-              <FilmGrain />
-              <FloatingNav />
-              <ScrollProgress />
-              <CinematicHero />
-              <BentoShowcase />
-              <HorizontalGallery />
-              <ScaleFadeSequence />
-              <ScrubbingText />
-              <CardStacking />
-              <HorizontalAccordion />
-              <InfiniteMarquee />
-              <MonumentalFooter />
-              <BackToTop />
-            </main>
+            <ErrorBoundary>
+              <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:bg-espresso focus:text-white focus:rounded-full focus:font-sans focus:text-sm focus:outline-none">
+                Skip to main content
+              </a>
+              <main id="main-content" className="overflow-x-hidden w-full max-w-full bg-warm-cream dark:bg-oled-black transition-colors duration-500">
+                <CustomCursor />
+                <FilmGrain />
+                <FloatingNav />
+                <ScrollProgress />
+                <CinematicHero />
+                <BentoShowcase />
+                <HorizontalGallery />
+                <ScaleFadeSequence />
+                <ScrubbingText />
+                <CardStacking />
+                <HorizontalAccordion />
+                <InfiniteMarquee />
+                <MonumentalFooter />
+                <BackToTop />
+              </main>
+            </ErrorBoundary>
           </LenisProvider>
         </ReactLenis>
       </div>

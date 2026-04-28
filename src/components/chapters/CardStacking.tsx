@@ -82,7 +82,7 @@ export default function CardStacking() {
         <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">
           Heritage
         </span>
-        <h2 className="font-serif text-4xl md:text-5xl font-bold text-espresso leading-[1.1] max-w-lg">
+        <h2 className="font-serif text-4xl md:text-5xl font-bold text-espresso dark:text-warm-cream leading-[1.1] max-w-lg">
           The Philosophy
         </h2>
       </div>
@@ -95,10 +95,10 @@ export default function CardStacking() {
             style={{ zIndex: i }}
           >
             <div className={`${item.color} rounded-[calc(2rem-0.375rem)] p-8 md:p-12`}>
-              <h3 className={`font-serif text-2xl md:text-3xl font-semibold mb-4 ${item.color.includes('espresso') ? 'text-white' : 'text-espresso'}`}>
+              <h3 className={`font-serif text-2xl md:text-3xl font-semibold mb-4 ${item.color.includes('espresso') ? 'text-white' : 'text-espresso dark:text-warm-cream'}`}>
                 {item.title}
               </h3>
-              <p className={`font-sans text-base leading-relaxed max-w-lg ${item.color.includes('espresso') ? 'text-white/70' : 'text-espresso/60'}`}>
+              <p className={`font-sans text-base leading-relaxed max-w-lg ${item.color.includes('espresso') ? 'text-white/70' : 'text-espresso/60 dark:text-warm-cream/60'}`}>
                 {item.description}
               </p>
             </div>

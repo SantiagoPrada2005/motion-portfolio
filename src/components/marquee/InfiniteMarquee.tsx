@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react'
-import { gsap } from '../../lib/gsap'
+import { gsap, ScrollTrigger } from '../../lib/gsap'
 import { Chair, Table, Lamp, Books, Bed, Armchair } from '@phosphor-icons/react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
@@ -13,13 +13,15 @@ const ICONS = [
 ]
 
 export default function InfiniteMarquee() {
+  const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
   useEffect(() => {
     if (reduced) return
     const track = trackRef.current
-    if (!track) return
+    const section = sectionRef.current
+    if (!track || !section) return
 
     const distance = track.scrollWidth / 2
 
@@ -30,14 +32,27 @@ export default function InfiniteMarquee() {
       repeat: -1,
     })
 
-    return () => { tween.kill() }
+    const entrySt = ScrollTrigger.create({
+      trigger: section,
+      start: 'top 85%',
+      onEnter: () => {
+        gsap.fromTo(
+          section.querySelector('.marquee-track'),
+          { opacity: 0, x: 40 },
+          { opacity: 1, x: 0, duration: 0.8, ease: 'power3.out' }
+        )
+      },
+      once: true,
+    })
+
+    return () => { tween.kill(); entrySt.kill() }
   }, [reduced])
 
   return (
-    <section className="py-24 overflow-hidden border-t border-warm-border/30 dark:border-warm-cream/10">
+    <section ref={sectionRef} className="py-24 overflow-hidden border-t border-warm-border/30 dark:border-warm-cream/10">
       <div
         ref={trackRef}
-        className="flex gap-12 items-center will-change-transform"
+        className="marquee-track flex gap-12 items-center will-change-transform"
       >
         {[...ICONS, ...ICONS].map(({ Icon, label }, i) => (
           <div key={i} className="flex items-center gap-3 flex-shrink-0">

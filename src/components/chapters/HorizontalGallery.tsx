@@ -38,14 +38,14 @@ export default function HorizontalGallery() {
   }, [reduced])
 
   return (
-    <section ref={sectionRef} className="overflow-hidden bg-warm-cream">
+    <section ref={sectionRef} className="overflow-hidden bg-warm-cream dark:bg-oled-black">
       <div className="flex h-[100dvh]">
         <div className="hidden md:flex w-[30%] flex-shrink-0 items-center px-12">
           <div>
             <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">
               Gallery
             </span>
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-espresso leading-[1.1]">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-espresso dark:text-warm-cream leading-[1.1]">
               The<br />Collection
             </h2>
           </div>
@@ -53,11 +53,11 @@ export default function HorizontalGallery() {
         <div ref={galleryRef} className="flex gap-6 px-6 md:px-0 md:pr-12 items-center">
           {IMAGES.map((img) => (
             <div key={img.label} className="flex-shrink-0 w-[70vw] md:w-[40vw] max-w-[600px]">
-              <div className="p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40">
+              <div className="p-1.5 rounded-[2rem] bg-warm-stone/30 dark:bg-espresso/20 ring-1 ring-warm-border/40 dark:ring-warm-cream/10">
                 <div className="bg-white dark:bg-espresso rounded-[calc(2rem-0.375rem)] overflow-hidden">
                   <img src={img.src} alt={img.label} className="w-full h-[50vh] md:h-[60vh] object-cover aspect-[4/3] brightness-90 contrast-110 saturate-75" loading="lazy" />
                   <div className="p-4">
-                    <p className="font-sans text-espresso/70 text-sm">{img.label}</p>
+                    <p className="font-sans text-espresso/70 dark:text-warm-cream/70 text-sm">{img.label}</p>
                   </div>
                 </div>
               </div>

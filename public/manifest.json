@@ -1,0 +1,24 @@
+{
+  "name": "Atelier — Luxury Furniture Collection",
+  "short_name": "Atelier",
+  "description": "A curated collection of heirloom furniture where every piece tells a story of material, form, and timeless design.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["lifestyle", "design", "shopping"]
+}

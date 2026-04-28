@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useTheme } from '../../context/ThemeContext'
@@ -16,6 +16,15 @@ export default function FloatingNav() {
   const overlayRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const { theme, toggleTheme } = useTheme()
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   useGSAP(
     () => {

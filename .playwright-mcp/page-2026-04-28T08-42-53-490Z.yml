@@ -1,0 +1,290 @@
+- main [ref=e7]:
+  - navigation [ref=e8]:
+    - generic [ref=e9]:
+      - generic [ref=e10]: ATELIER
+      - generic [ref=e323]:
+        - link "Collections" [ref=e324] [cursor=pointer]:
+          - /url: "#collections"
+        - link "Craftsmanship" [ref=e325] [cursor=pointer]:
+          - /url: "#craftsmanship"
+        - link "Heritage" [ref=e326] [cursor=pointer]:
+          - /url: "#heritage"
+        - link "Contact" [ref=e327] [cursor=pointer]:
+          - /url: "#contact"
+      - button "Switch to dark mode" [active] [ref=e332]:
+        - img [ref=e333]
+  - generic [ref=e20]:
+    - heading "Craftsmanship in Motion" [level=1] [ref=e21]:
+      - text: Craftsmanship
+      - text: in Motion
+    - paragraph [ref=e22]: A curated collection of heirloom furniture where every piece tells a story of material, form, and timeless design.
+    - generic [ref=e23]:
+      - link "Explore the Collection" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e25]: Explore the Collection
+        - img [ref=e27]
+      - link "Watch the Film" [ref=e29] [cursor=pointer]:
+        - /url: "#craftsmanship"
+  - generic [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]: Collections
+      - heading "Pieces that Define Space" [level=2] [ref=e35]:
+        - text: Pieces that
+        - text: Define Space
+    - generic [ref=e36]:
+      - generic [ref=e40] [cursor=pointer]:
+        - img "The Avant Collection" [ref=e41]
+        - generic [ref=e43]:
+          - heading "The Avant Collection" [level=3] [ref=e44]
+          - paragraph [ref=e45]: Sculptural seating in wild oak and Tuscan leather
+      - generic [ref=e49] [cursor=pointer]:
+        - img "Material Study" [ref=e50]
+        - generic [ref=e52]:
+          - heading "Material Study" [level=3] [ref=e53]
+          - paragraph [ref=e54]: Brushed brass, Nero Marquina marble, hand-rubbed oil finish
+      - generic [ref=e58] [cursor=pointer]:
+        - img "Atelier Process" [ref=e59]
+        - generic [ref=e61]:
+          - heading "Atelier Process" [level=3] [ref=e62]
+          - paragraph [ref=e63]: Sixty hours of hand-finishing per piece, from our workshop to your space
+  - generic [ref=e66]:
+    - generic [ref=e329]:
+      - generic [ref=e330]: Gallery
+      - heading "The Collection" [level=2] [ref=e331]:
+        - text: The
+        - text: Collection
+    - generic [ref=e67]:
+      - generic [ref=e70]:
+        - img "Dining Chair No. 4" [ref=e71]
+        - paragraph [ref=e73]: Dining Chair No. 4
+      - generic [ref=e76]:
+        - img "Lounge Ottoman" [ref=e77]
+        - paragraph [ref=e79]: Lounge Ottoman
+      - generic [ref=e82]:
+        - img "Side Table Brass" [ref=e83]
+        - paragraph [ref=e85]: Side Table Brass
+      - generic [ref=e88]:
+        - img "Floor Lamp Arc" [ref=e89]
+        - paragraph [ref=e91]: Floor Lamp Arc
+      - generic [ref=e94]:
+        - img "Coffee Table Nero" [ref=e95]
+        - paragraph [ref=e97]: Coffee Table Nero
+  - generic [ref=e98]:
+    - generic [ref=e99]:
+      - generic [ref=e100]: Craftsmanship
+      - heading "The Detail is the Design" [level=2] [ref=e101]:
+        - text: The Detail
+        - text: is the Design
+    - generic [ref=e102]:
+      - generic [ref=e103]:
+        - img "Obsidian Lounge Chair" [ref=e106]
+        - generic [ref=e107]:
+          - heading "Obsidian Lounge Chair" [level=3] [ref=e108]
+          - paragraph [ref=e109]: Hand-carved African blackwood with waxed cord seating
+      - generic [ref=e110]:
+        - img "Trapezoid Console" [ref=e113]
+        - generic [ref=e114]:
+          - heading "Trapezoid Console" [level=3] [ref=e115]
+          - paragraph [ref=e116]: Travertine slab on a floating brass base
+      - generic [ref=e117]:
+        - img "Arc Dining Table" [ref=e120]
+        - generic [ref=e121]:
+          - heading "Arc Dining Table" [level=3] [ref=e122]
+          - paragraph [ref=e123]: Solid European oak with a cerused finish
+  - paragraph [ref=e125]:
+    - generic [ref=e126]: Every
+    - generic [ref=e127]: object
+    - generic [ref=e128]: in
+    - generic [ref=e129]: a
+    - generic [ref=e130]: room
+    - generic [ref=e131]: should
+    - generic [ref=e132]: tell
+    - generic [ref=e133]: you
+    - generic [ref=e134]: something
+    - generic [ref=e135]: "true"
+    - generic [ref=e136]: —
+    - generic [ref=e137]: about
+    - generic [ref=e138]: the
+    - generic [ref=e139]: tree
+    - generic [ref=e140]: it
+    - generic [ref=e141]: came
+    - generic [ref=e142]: from,
+    - generic [ref=e143]: the
+    - generic [ref=e144]: hands
+    - generic [ref=e145]: that
+    - generic [ref=e146]: shaped
+    - generic [ref=e147]: it,
+    - generic [ref=e148]: and
+    - generic [ref=e149]: the
+    - generic [ref=e150]: life
+    - generic [ref=e151]: it
+    - generic [ref=e152]: is
+    - generic [ref=e153]: meant
+    - generic [ref=e154]: to
+    - generic [ref=e155]: hold.
+    - generic [ref=e156]: Furniture
+    - generic [ref=e157]: is
+    - generic [ref=e158]: not
+    - generic [ref=e159]: decoration.
+    - generic [ref=e160]: It
+    - generic [ref=e161]: is
+    - generic [ref=e162]: the
+    - generic [ref=e163]: first
+    - generic [ref=e164]: thing
+    - generic [ref=e165]: you
+    - generic [ref=e166]: touch
+    - generic [ref=e167]: in
+    - generic [ref=e168]: the
+    - generic [ref=e169]: morning
+    - generic [ref=e170]: and
+    - generic [ref=e171]: the
+    - generic [ref=e172]: last
+    - generic [ref=e173]: thing
+    - generic [ref=e174]: you
+    - generic [ref=e175]: see
+    - generic [ref=e176]: at
+    - generic [ref=e177]: night.
+  - generic [ref=e178]:
+    - generic [ref=e179]:
+      - generic [ref=e180]: Heritage
+      - heading "The Philosophy" [level=2] [ref=e181]
+    - generic [ref=e182]:
+      - generic [ref=e184]:
+        - heading "Heritage Weaving" [level=3] [ref=e185]
+        - paragraph [ref=e186]: Our looms have operated continuously since 1872, producing textiles of unmatched depth and character.
+      - generic [ref=e188]:
+        - heading "Hand-Joined Joinery" [level=3] [ref=e189]
+        - paragraph [ref=e190]: No fasteners. No adhesives. Each joint is cut, fitted, and tensioned by a single pair of hands.
+      - generic [ref=e192]:
+        - heading "Living Finish" [level=3] [ref=e193]
+        - paragraph [ref=e194]: Our brass and bronze are left un-lacquered. They will darken, mellow, and acquire a patina unique to your home.
+      - generic [ref=e196]:
+        - heading "Lifetime Guarantee" [level=3] [ref=e197]
+        - paragraph [ref=e198]: Every piece is registered, numbered, and guaranteed for life. We keep the workshop drawings forever.
+  - generic [ref=e199]:
+    - generic [ref=e200]:
+      - generic [ref=e201]: Process
+      - heading "How a Piece Comes to Life" [level=2] [ref=e202]:
+        - text: How a Piece
+        - text: Comes to Life
+    - generic [ref=e203]:
+      - button "Materials Materials Sourced from the Earth Every material in our collection is traceable to its origin. Walnut from the Caucasus, marble from Carrara, leather from Santa Croce. We visit each quarry, mill, and tannery twice a year." [ref=e204] [cursor=pointer]:
+        - generic [ref=e205]:
+          - img "Materials" [ref=e206]
+          - generic [ref=e207]: Materials
+          - generic [ref=e208]:
+            - heading "Sourced from the Earth" [level=3] [ref=e209]
+            - paragraph: Every material in our collection is traceable to its origin. Walnut from the Caucasus, marble from Carrara, leather from Santa Croce. We visit each quarry, mill, and tannery twice a year.
+      - button "Process Process Hand & Machine in Concert CNC routers rough the form to within 2mm tolerance. From there, hand tools only. Chisels, cabinet scrapers, and patient eyes guide each surface to completion over days, not minutes." [ref=e210] [cursor=pointer]:
+        - generic [ref=e211]:
+          - img "Process" [ref=e212]
+          - generic [ref=e213]: Process
+          - generic [ref=e214]:
+            - heading "Hand & Machine in Concert" [level=3] [ref=e215]
+            - paragraph: CNC routers rough the form to within 2mm tolerance. From there, hand tools only. Chisels, cabinet scrapers, and patient eyes guide each surface to completion over days, not minutes.
+      - button "Finish Finish Twelve Coats, One Standard Our oil-and-wax finish is hand-rubbed in twelve coats over six days. It is repairable, renewable, and designed to look better with age — never worse." [ref=e216] [cursor=pointer]:
+        - generic [ref=e217]:
+          - img "Finish" [ref=e218]
+          - generic [ref=e219]: Finish
+          - generic [ref=e220]:
+            - heading "Twelve Coats, One Standard" [level=3] [ref=e221]
+            - paragraph: Our oil-and-wax finish is hand-rubbed in twelve coats over six days. It is repairable, renewable, and designed to look better with age — never worse.
+  - generic [ref=e223]:
+    - generic [ref=e224]:
+      - img [ref=e225]
+      - generic [ref=e227]: Seating
+    - generic [ref=e228]:
+      - img [ref=e229]
+      - generic [ref=e231]: Tables
+    - generic [ref=e232]:
+      - img [ref=e233]
+      - generic [ref=e235]: Lighting
+    - generic [ref=e236]:
+      - img [ref=e237]
+      - generic [ref=e239]: Shelving
+    - generic [ref=e240]:
+      - img [ref=e241]
+      - generic [ref=e243]: Beds
+    - generic [ref=e244]:
+      - img [ref=e245]
+      - generic [ref=e247]: Lounge
+    - generic [ref=e248]:
+      - img [ref=e249]
+      - generic [ref=e251]: Seating
+    - generic [ref=e252]:
+      - img [ref=e253]
+      - generic [ref=e255]: Tables
+    - generic [ref=e256]:
+      - img [ref=e257]
+      - generic [ref=e259]: Lighting
+    - generic [ref=e260]:
+      - img [ref=e261]
+      - generic [ref=e263]: Shelving
+    - generic [ref=e264]:
+      - img [ref=e265]
+      - generic [ref=e267]: Beds
+    - generic [ref=e268]:
+      - img [ref=e269]
+      - generic [ref=e271]: Lounge
+  - generic [ref=e272]:
+    - generic [ref=e273]:
+      - heading "Begin Your Collection" [level=2] [ref=e274]:
+        - text: Begin Your
+        - text: Collection
+      - paragraph [ref=e275]: Schedule a private showroom visit or request a personal consultation with our design team.
+      - link "Schedule a Visit" [ref=e277] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e278]: Schedule a Visit
+        - img [ref=e280]
+    - generic [ref=e282]:
+      - generic [ref=e283]: ATELIER
+      - generic [ref=e284]:
+        - heading "Collections" [level=4] [ref=e285]
+        - list [ref=e286]:
+          - listitem [ref=e287]:
+            - link "Avant" [ref=e288] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e289]:
+            - link "Obsidian" [ref=e290] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e291]:
+            - link "Arc" [ref=e292] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e293]:
+            - link "Trapezoid" [ref=e294] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e295]:
+        - heading "Atelier" [level=4] [ref=e296]
+        - list [ref=e297]:
+          - listitem [ref=e298]:
+            - link "Process" [ref=e299] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e300]:
+            - link "Materials" [ref=e301] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e302]:
+            - link "Heritage" [ref=e303] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e304]:
+            - link "Journal" [ref=e305] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e306]:
+        - heading "Contact" [level=4] [ref=e307]
+        - list [ref=e308]:
+          - listitem [ref=e309]:
+            - link "New York" [ref=e310] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e311]:
+            - link "Milano" [ref=e312] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e313]:
+            - link "Tokyo" [ref=e314] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e315]:
+            - link "Inquiries" [ref=e316] [cursor=pointer]:
+              - /url: "#"
+    - generic [ref=e317]:
+      - paragraph [ref=e318]: Atelier © 2026. All rights reserved.
+      - paragraph [ref=e319]: Registered designs. Lifetime guarantee on all pieces.
+  - button "Back to top" [ref=e320]:
+    - img [ref=e321]
