@@ -76,7 +76,7 @@ export default function CardStacking() {
     <section
       id="heritage"
       ref={sectionRef}
-      className="py-32 md:py-48 px-6 max-w-4xl mx-auto"
+      className="py-32 md:py-48 px-6 max-w-4xl mx-auto dark:text-warm-cream"
     >
       <div className="sticky top-1/2 -translate-y-1/2 mb-16 z-0">
         <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">
@@ -91,7 +91,7 @@ export default function CardStacking() {
         {STACKED.map((item, i) => (
           <div
             key={item.title}
-            className={`stack-card p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40 sticky top-24 will-change-transform`}
+            className={`stack-card p-1.5 rounded-[2rem] bg-warm-stone/30 dark:bg-espresso/20 ring-1 ring-warm-border/40 dark:ring-warm-cream/10 sticky top-24 will-change-transform`}
             style={{ zIndex: i }}
           >
             <div className={`${item.color} rounded-[calc(2rem-0.375rem)] p-8 md:p-12`}>

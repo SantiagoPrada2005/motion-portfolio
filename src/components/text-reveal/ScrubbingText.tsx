@@ -40,7 +40,7 @@ export default function ScrubbingText() {
 
   return (
     <section ref={sectionRef} className="py-32 md:py-48 px-6 max-w-4xl mx-auto">
-      <p className="font-serif text-2xl md:text-4xl leading-relaxed text-espresso">
+      <p className="font-serif text-2xl md:text-4xl leading-relaxed text-espresso dark:text-warm-cream">
         {words.map((word, i) => (
           <span key={i} className="scrub-word">
             {word}{' '}

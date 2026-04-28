@@ -34,7 +34,7 @@ export default function InfiniteMarquee() {
   }, [reduced])
 
   return (
-    <section className="py-24 overflow-hidden border-t border-warm-border/30">
+    <section className="py-24 overflow-hidden border-t border-warm-border/30 dark:border-warm-cream/10">
       <div
         ref={trackRef}
         className="flex gap-12 items-center will-change-transform"
@@ -42,7 +42,7 @@ export default function InfiniteMarquee() {
         {[...ICONS, ...ICONS].map(({ Icon, label }, i) => (
           <div key={i} className="flex items-center gap-3 flex-shrink-0">
             <Icon className="w-6 h-6 text-warm-gold" weight="light" />
-            <span className="font-sans text-espresso/40 text-sm font-medium uppercase tracking-widest">
+            <span className="font-sans text-espresso/40 dark:text-warm-cream/40 text-sm font-medium uppercase tracking-widest">
               {label}
             </span>
           </div>

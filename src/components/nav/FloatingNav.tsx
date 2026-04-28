@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useTheme } from '../../context/ThemeContext'
+import { Sun, Moon } from '@phosphor-icons/react'
 
 const LINKS = [
   { label: 'Collections', href: '#collections' },
@@ -13,6 +15,7 @@ export default function FloatingNav() {
   const [open, setOpen] = useState(false)
   const overlayRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
+  const { theme, toggleTheme } = useTheme()
 
   useGSAP(
     () => {
@@ -35,8 +38,8 @@ export default function FloatingNav() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-40 flex justify-center mt-6 px-4">
-        <div className="backdrop-blur-2xl bg-white/70 rounded-full px-6 py-3 ring-1 ring-warm-border/30 shadow-[0_8px_32px_rgba(28,25,23,0.04)] flex items-center gap-8">
-          <span className="font-serif text-espresso font-semibold text-sm tracking-wide">
+        <div className="backdrop-blur-2xl bg-white/70 dark:bg-espresso/80 rounded-full px-6 py-3 ring-1 ring-warm-border/30 dark:ring-warm-cream/10 shadow-[0_8px_32px_rgba(28,25,23,0.04)] flex items-center gap-4">
+          <span className="font-serif text-espresso dark:text-warm-cream font-semibold text-sm tracking-wide">
             ATELIER
           </span>
           <div className="hidden md:flex items-center gap-6">
@@ -44,12 +47,19 @@ export default function FloatingNav() {
               <a
                 key={link.label}
                 href={link.href}
-                className="font-sans text-espresso/60 hover:text-espresso text-xs font-medium tracking-wider uppercase transition-colors duration-500"
+                className="font-sans text-espresso/60 dark:text-warm-cream/50 hover:text-espresso dark:hover:text-warm-cream text-xs font-medium tracking-wider uppercase transition-colors duration-500"
               >
                 {link.label}
               </a>
             ))}
           </div>
+          <button
+            onClick={toggleTheme}
+            className="w-8 h-8 rounded-full flex items-center justify-center text-espresso/50 dark:text-warm-cream/50 hover:text-espresso dark:hover:text-warm-cream transition-colors duration-300"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" weight="light" /> : <Moon className="w-4 h-4" weight="light" />}
+          </button>
           <button
             onClick={() => setOpen(!open)}
             className="md:hidden relative min-w-[44px] min-h-[44px] flex items-center justify-center"
@@ -57,12 +67,12 @@ export default function FloatingNav() {
             aria-expanded={open}
           >
             <span
-              className={`absolute w-4 h-[1.5px] bg-espresso transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`absolute w-4 h-[1.5px] bg-espresso dark:bg-warm-cream transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                 open ? 'rotate-45' : '-translate-y-1'
               }`}
             />
             <span
-              className={`absolute w-4 h-[1.5px] bg-espresso transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+              className={`absolute w-4 h-[1.5px] bg-espresso dark:bg-warm-cream transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                 open ? '-rotate-45' : 'translate-y-1'
               }`}
             />

@@ -37,14 +37,6 @@ export default function HorizontalGallery() {
     return () => st.kill()
   }, [reduced])
 
-  useEffect(() => {
-    if (reduced) return
-    const handleResize = () => ScrollTrigger.refresh()
-    const debounced = () => setTimeout(handleResize, 100)
-    window.addEventListener('resize', debounced)
-    return () => window.removeEventListener('resize', debounced)
-  }, [reduced])
-
   return (
     <section ref={sectionRef} className="overflow-hidden bg-warm-cream">
       <div className="flex h-[100dvh]">
@@ -62,8 +54,8 @@ export default function HorizontalGallery() {
           {IMAGES.map((img) => (
             <div key={img.label} className="flex-shrink-0 w-[70vw] md:w-[40vw] max-w-[600px]">
               <div className="p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40">
-                <div className="bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden">
-                  <img src={img.src} alt={img.label} className="w-full h-[50vh] md:h-[60vh] object-cover" loading="lazy" />
+                <div className="bg-white dark:bg-espresso rounded-[calc(2rem-0.375rem)] overflow-hidden">
+                  <img src={img.src} alt={img.label} className="w-full h-[50vh] md:h-[60vh] object-cover aspect-[4/3] brightness-90 contrast-110 saturate-75" loading="lazy" />
                   <div className="p-4">
                     <p className="font-sans text-espresso/70 text-sm">{img.label}</p>
                   </div>

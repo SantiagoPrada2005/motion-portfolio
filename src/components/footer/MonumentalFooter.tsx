@@ -37,11 +37,11 @@ export default function MonumentalFooter() {
         }
       )
     },
-    { scope: footerRef, dependencies: [reduced] }
+    { scope: footerRef, dependencies: [reduced], revertOnUpdate: true }
   )
 
   return (
-    <footer id="contact" ref={footerRef} className="bg-espresso text-white py-32 md:py-40 px-6">
+    <footer id="contact" ref={footerRef} className="bg-espresso dark:bg-black text-white py-32 md:py-40 px-6">
       <div className="max-w-5xl mx-auto text-center mb-24">
         <h2 className="footer-anim font-serif text-4xl md:text-6xl font-bold leading-[1.05] mb-8">
           Begin Your<br />Collection

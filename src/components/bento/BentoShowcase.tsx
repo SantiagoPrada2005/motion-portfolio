@@ -11,6 +11,7 @@ const CARDS = [
     image: 'https://picsum.photos/seed/furniture-1/800/1000',
     title: 'The Avant Collection',
     subtitle: 'Sculptural seating in wild oak and Tuscan leather',
+    aspect: 'aspect-[4/5]',
   },
   {
     id: 2,
@@ -19,6 +20,7 @@ const CARDS = [
     image: 'https://picsum.photos/seed/furniture-2/800/600',
     title: 'Material Study',
     subtitle: 'Brushed brass, Nero Marquina marble, hand-rubbed oil finish',
+    aspect: 'aspect-[4/3]',
   },
   {
     id: 3,
@@ -27,6 +29,7 @@ const CARDS = [
     image: 'https://picsum.photos/seed/furniture-3/800/600',
     title: 'Atelier Process',
     subtitle: 'Sixty hours of hand-finishing per piece, from our workshop to your space',
+    aspect: 'aspect-[4/3]',
   },
 ]
 
@@ -66,7 +69,7 @@ export default function BentoShowcase() {
     <section
       id="collections"
       ref={sectionRef}
-      className="py-32 md:py-48 px-6 max-w-7xl mx-auto"
+      className="py-32 md:py-48 px-6 max-w-7xl mx-auto dark:text-warm-cream"
     >
       <div className="mb-20">
         <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">
@@ -90,7 +93,7 @@ export default function BentoShowcase() {
                 <img
                   src={card.image}
                   alt={card.title}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                  className={`w-full h-full object-cover ${card.aspect} brightness-90 contrast-110 saturate-75 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105`}
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent" />

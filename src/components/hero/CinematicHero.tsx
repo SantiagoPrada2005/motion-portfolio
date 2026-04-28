@@ -4,7 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import ButtonInButton from '../ui/ButtonInButton'
 
 export default function CinematicHero() {
-  const containerRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
 
   useGSAP(
@@ -43,6 +43,17 @@ export default function CinematicHero() {
           { scale: 1, opacity: 1, duration: 1.2, ease: 'power3.out' },
           '-=0.6'
         )
+
+      gsap.to('.parallax-glow', {
+        y: -100,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
     },
     { scope: containerRef, dependencies: [reduced], revertOnUpdate: true }
   )
@@ -50,10 +61,10 @@ export default function CinematicHero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 py-32 overflow-hidden"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 py-32 overflow-hidden bg-warm-cream dark:bg-oled-black transition-colors duration-500"
     >
-      <div className="absolute inset-0 bg-warm-cream">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-warm-gold/5 blur-3xl" />
+      <div className="absolute inset-0">
+        <div className="parallax-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-warm-gold/5 blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
@@ -62,7 +73,7 @@ export default function CinematicHero() {
           <br />
           in Motion
         </h1>
-        <p className="hero-sub font-sans text-lg text-espresso/60 max-w-md mx-auto mb-12 leading-relaxed">
+        <p className="hero-sub font-sans text-lg text-espresso/60 dark:text-warm-cream/50 max-w-md mx-auto mb-12 leading-relaxed">
           A curated collection of heirloom furniture where every piece tells
           a story of material, form, and timeless design.
         </p>
@@ -82,7 +93,7 @@ export default function CinematicHero() {
         <img
           src="https://picsum.photos/seed/furniture-hero/1920/1080"
           alt=""
-          className="w-full h-full object-cover contrast-125 saturate-50"
+          className="w-full h-full object-cover aspect-[16/9] contrast-125 saturate-50 brightness-90"
         />
       </div>
     </section>
