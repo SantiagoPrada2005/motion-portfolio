@@ -1,14 +1,16 @@
 import { useRef, useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useTheme } from '../../context/ThemeContext'
 import { Sun, Moon } from '@phosphor-icons/react'
 
 const LINKS = [
-  { label: 'Collections', href: '#collections' },
-  { label: 'Craftsmanship', href: '#craftsmanship' },
-  { label: 'Heritage', href: '#heritage' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Collections', to: '/' },
+  { label: 'Journal', to: '/journal' },
+  { label: 'Lookbook', to: '/lookbook' },
+  { label: 'Atelier', to: '/atelier' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export default function FloatingNav() {
@@ -16,6 +18,7 @@ export default function FloatingNav() {
   const overlayRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const { theme, toggleTheme } = useTheme()
+  const location = useLocation()
 
   useEffect(() => {
     if (!open) return
@@ -53,13 +56,17 @@ export default function FloatingNav() {
           </span>
           <div className="hidden md:flex items-center gap-6">
             {LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
-                className="font-sans text-espresso/60 dark:text-warm-cream/50 hover:text-espresso dark:hover:text-warm-cream text-xs font-medium tracking-wider uppercase transition-colors duration-500"
+                to={link.to}
+                className={`font-sans text-xs font-medium tracking-wider uppercase transition-colors duration-500 ${
+                  location.pathname === link.to
+                    ? 'text-espresso dark:text-warm-cream'
+                    : 'text-espresso/60 dark:text-warm-cream/50 hover:text-espresso dark:hover:text-warm-cream'
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
           <button
@@ -100,13 +107,13 @@ export default function FloatingNav() {
           <ul className="flex flex-col items-center gap-8">
             {LINKS.map((link) => (
               <li key={link.label}>
-                <a
-                  href={link.href}
+                <Link
+                  to={link.to}
                   onClick={() => setOpen(false)}
                   className="nav-link text-white/80 hover:text-white font-serif text-4xl transition-colors duration-500"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
