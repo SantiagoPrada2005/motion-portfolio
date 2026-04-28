@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import ButtonInButton from '../ui/ButtonInButton'
+import ImageWithFallback from '../ui/ImageWithFallback'
 
 export default function CinematicHero() {
   const containerRef = useRef<HTMLElement>(null)
@@ -90,7 +91,7 @@ export default function CinematicHero() {
 
       <div className="hero-img absolute bottom-0 left-0 right-0 h-[40vh] overflow-hidden opacity-60">
         <div className="absolute inset-0 bg-gradient-to-t from-warm-cream via-transparent to-transparent z-10" />
-        <img
+        <ImageWithFallback
           src="https://picsum.photos/seed/furniture-hero/1920/1080"
           alt=""
           className="w-full h-full object-cover aspect-[16/9] contrast-125 saturate-50 brightness-90"
