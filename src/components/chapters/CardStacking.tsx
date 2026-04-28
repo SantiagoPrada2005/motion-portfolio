@@ -91,7 +91,7 @@ export default function CardStacking() {
         {STACKED.map((item, i) => (
           <div
             key={item.title}
-            className={`stack-card p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40 sticky top-24`}
+            className={`stack-card p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40 sticky top-24 will-change-transform`}
             style={{ zIndex: i }}
           >
             <div className={`${item.color} rounded-[calc(2rem-0.375rem)] p-8 md:p-12`}>

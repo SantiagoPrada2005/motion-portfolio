@@ -44,7 +44,7 @@ export default function CinematicHero() {
           '-=0.6'
         )
     },
-    { scope: containerRef, dependencies: [reduced] }
+    { scope: containerRef, dependencies: [reduced], revertOnUpdate: true }
   )
 
   return (

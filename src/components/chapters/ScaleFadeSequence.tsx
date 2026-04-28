@@ -64,9 +64,9 @@ export default function ScaleFadeSequence() {
 
         gsap.fromTo(
           `.scale-overlay-${i}`,
-          { backgroundColor: 'rgba(0,0,0,0)' },
+          { opacity: 0 },
           {
-            backgroundColor: 'rgba(0,0,0,0.4)',
+            opacity: 0.2,
             duration: 0.5,
             scrollTrigger: {
               trigger: `.scale-trigger-${i}`,
@@ -101,7 +101,7 @@ export default function ScaleFadeSequence() {
       <div className="max-w-3xl mx-auto space-y-40">
         {SEQUENCE.map((item, i) => (
           <div key={item.title} className={`scale-trigger-${i}`}>
-            <div className={`scale-card-${i} p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40`}>
+            <div className={`scale-card-${i} p-1.5 rounded-[2rem] bg-warm-stone/30 ring-1 ring-warm-border/40 will-change-transform`}>
               <div className="relative bg-white rounded-[calc(2rem-0.375rem)] overflow-hidden">
                 <img
                   src={item.src}
@@ -109,7 +109,7 @@ export default function ScaleFadeSequence() {
                   className="w-full h-[50vh] md:h-[70vh] object-cover"
                   loading="lazy"
                 />
-                <div className={`scale-overlay-${i} absolute inset-0 pointer-events-none`} />
+                <div className={`scale-overlay-${i} absolute inset-0 bg-black pointer-events-none`} />
               </div>
             </div>
             <div className="mt-6 text-center">

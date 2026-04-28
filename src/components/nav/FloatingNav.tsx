@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { gsap } from '../../lib/gsap'
+import { useRef, useState } from 'react'
+import { gsap, useGSAP } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 const LINKS = [
@@ -11,27 +11,26 @@ const LINKS = [
 
 export default function FloatingNav() {
   const [open, setOpen] = useState(false)
+  const overlayRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
-  useEffect(() => {
-    if (reduced) return
-    if (open) {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          '.nav-link',
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.1,
-            duration: 0.6,
-            ease: 'power3.out',
-          }
-        )
-      })
-      return () => ctx.revert()
-    }
-  }, [open, reduced])
+  useGSAP(
+    () => {
+      if (reduced || !open) return
+      gsap.fromTo(
+        '.nav-link',
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.1,
+          duration: 0.6,
+          ease: 'power3.out',
+        }
+      )
+    },
+    { scope: overlayRef, dependencies: [open, reduced], revertOnUpdate: true }
+  )
 
   return (
     <>
@@ -73,6 +72,7 @@ export default function FloatingNav() {
 
       {open && (
         <div
+          ref={overlayRef}
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"

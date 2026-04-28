@@ -59,7 +59,7 @@ export default function BentoShowcase() {
         }
       )
     },
-    { scope: sectionRef, dependencies: [reduced] }
+    { scope: sectionRef, dependencies: [reduced], revertOnUpdate: true }
   )
 
   return (
@@ -83,7 +83,7 @@ export default function BentoShowcase() {
         {CARDS.map((card) => (
           <div
             key={card.id}
-            className={`bento-card ${card.colSpan} ${card.rowSpan} group cursor-pointer`}
+            className={`bento-card ${card.colSpan} ${card.rowSpan} group cursor-pointer will-change-transform`}
           >
             <DoubleBezel className="h-full">
               <div className="relative h-full overflow-hidden rounded-[calc(2rem-0.75rem)]">
