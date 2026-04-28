@@ -69,7 +69,7 @@ export default function HorizontalAccordion() {
   )
 
   return (
-    <section className="py-32 md:py-48 px-6 max-w-7xl mx-auto">
+    <section className="py-20 md:py-48 px-6 max-w-7xl mx-auto">
       <div className="mb-20">
         <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">
           Process
@@ -101,7 +101,7 @@ export default function HorizontalAccordion() {
             className="relative overflow-hidden rounded-[2rem] p-1.5 bg-warm-stone/30 dark:bg-espresso/20 ring-1 ring-warm-border/40 dark:ring-warm-cream/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-gold"
             style={{ flex: '1 1 0%' }}
           >
-            <div className="bg-white dark:bg-espresso rounded-[calc(2rem-0.375rem)] p-6 md:p-8 h-full min-h-[320px] md:min-h-[450px] flex flex-col justify-between relative overflow-hidden">
+            <div className="bg-white dark:bg-espresso rounded-[calc(2rem-0.375rem)] p-5 md:p-8 h-full min-h-[200px] md:min-h-[450px] flex flex-col justify-between relative overflow-hidden">
               <img
                 src={panel.image}
                 alt={panel.label}

@@ -62,7 +62,7 @@ export default function CinematicHero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 py-32 overflow-hidden bg-warm-cream dark:bg-oled-black transition-colors duration-500"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 py-20 md:py-32 overflow-hidden bg-warm-cream dark:bg-oled-black transition-colors duration-500"
     >
       <div className="absolute inset-0">
         <div className="parallax-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-warm-gold/5 blur-3xl" />
@@ -78,7 +78,7 @@ export default function CinematicHero() {
           A curated collection of heirloom furniture where every piece tells
           a story of material, form, and timeless design.
         </p>
-        <div className="hero-cta flex items-center justify-center gap-4">
+        <div className="hero-cta flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <ButtonInButton>Explore the Collection</ButtonInButton>
           <a
             href="#craftsmanship"

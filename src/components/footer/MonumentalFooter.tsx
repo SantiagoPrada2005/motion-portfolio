@@ -41,7 +41,7 @@ export default function MonumentalFooter() {
   )
 
   return (
-    <footer id="contact" ref={footerRef} className="bg-espresso dark:bg-black text-white py-32 md:py-40 px-6">
+    <footer id="contact" ref={footerRef} className="bg-espresso dark:bg-black text-white py-20 md:py-40 px-6">
       <div className="max-w-5xl mx-auto text-center mb-24">
         <h2 className="footer-anim font-serif text-4xl md:text-6xl font-bold leading-[1.05] mb-8">
           Begin Your<br />Collection
@@ -54,8 +54,8 @@ export default function MonumentalFooter() {
         </div>
       </div>
 
-      <div className="footer-anim max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 mb-24">
-        <div>
+      <div className="footer-anim max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-24">
+        <div className="col-span-2 md:col-span-1">
           <span className="font-serif text-white font-semibold text-sm tracking-wide">ATELIER</span>
         </div>
         {Object.entries(FOOTER_LINKS).map(([category, links]) => (

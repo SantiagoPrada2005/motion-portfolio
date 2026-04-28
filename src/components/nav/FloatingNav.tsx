@@ -47,7 +47,7 @@ export default function FloatingNav() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-40 flex justify-center mt-6 px-4">
-        <div className="backdrop-blur-2xl bg-white/70 dark:bg-espresso/80 rounded-full px-6 py-3 ring-1 ring-warm-border/30 dark:ring-warm-cream/10 shadow-[0_8px_32px_rgba(28,25,23,0.04)] flex items-center gap-4">
+        <div className="backdrop-blur-2xl bg-white/70 dark:bg-espresso/80 rounded-full px-4 md:px-6 py-2.5 md:py-3 ring-1 ring-warm-border/30 dark:ring-warm-cream/10 shadow-[0_8px_32px_rgba(28,25,23,0.04)] flex items-center gap-2 md:gap-4">
           <span className="font-serif text-espresso dark:text-warm-cream font-semibold text-sm tracking-wide">
             ATELIER
           </span>

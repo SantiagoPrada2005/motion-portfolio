@@ -69,7 +69,7 @@ export default function BentoShowcase() {
     <section
       id="collections"
       ref={sectionRef}
-      className="py-32 md:py-48 px-6 max-w-7xl mx-auto dark:text-warm-cream"
+      className="py-20 md:py-48 px-6 max-w-7xl mx-auto dark:text-warm-cream"
     >
       <div className="mb-20">
         <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">

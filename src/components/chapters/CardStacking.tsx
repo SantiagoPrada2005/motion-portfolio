@@ -1,7 +1,19 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { gsap } from '../../lib/gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+
+function useIsMobile() {
+  const [mobile, setMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  )
+  useEffect(() => {
+    const onResize = () => setMobile(window.innerWidth < 768)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+  return mobile
+}
 
 const STACKED = [
   {
@@ -30,6 +42,8 @@ export default function CardStacking() {
   const sectionRef = useRef<HTMLElement>(null)
   const triggersRef = useRef<ScrollTrigger[]>([])
   const reduced = useReducedMotion()
+  const isMobile = useIsMobile()
+  const overlapOffset = isMobile ? 60 : 20
 
   useEffect(() => {
     if (reduced) return
@@ -48,7 +62,7 @@ export default function CardStacking() {
         end: 'top 30%',
         onEnter: () => {
           gsap.to(card, {
-            y: -i * 20,
+            y: -i * overlapOffset,
             scale: 1 - i * 0.02,
             duration: 0.6,
             ease: 'power3.out',
@@ -76,7 +90,7 @@ export default function CardStacking() {
     <section
       id="heritage"
       ref={sectionRef}
-      className="py-32 md:py-48 px-6 max-w-4xl mx-auto dark:text-warm-cream"
+      className="py-20 md:py-48 px-6 max-w-4xl mx-auto dark:text-warm-cream"
     >
       <div className="sticky top-1/2 -translate-y-1/2 mb-16 z-0">
         <span className="inline-block rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-mono font-medium text-warm-gold bg-warm-gold/10 mb-4">

@@ -49,6 +49,15 @@ function LenisProvider({ children }: { children: React.ReactNode }) {
 export default function App() {
   const [loading, setLoading] = useState(true)
   const handleLoadingComplete = useCallback(() => setLoading(false), [])
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  )
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   return (
     <>
@@ -57,8 +66,8 @@ export default function App() {
         <ReactLenis
           root
           options={{
-            lerp: 0.08,
-            duration: 1.2,
+            lerp: isMobile ? 0.15 : 0.08,
+            duration: isMobile ? 0.8 : 1.2,
             autoRaf: false,
             syncTouch: true,
           }}

@@ -49,10 +49,10 @@ export default function InfiniteMarquee() {
   }, [reduced])
 
   return (
-    <section ref={sectionRef} className="py-24 overflow-hidden border-t border-warm-border/30 dark:border-warm-cream/10">
+    <section ref={sectionRef} className="py-16 md:py-24 overflow-hidden border-t border-warm-border/30 dark:border-warm-cream/10">
       <div
         ref={trackRef}
-        className="marquee-track flex gap-12 items-center will-change-transform"
+        className="marquee-track flex gap-8 md:gap-12 items-center will-change-transform"
       >
         {[...ICONS, ...ICONS].map(({ Icon, label }, i) => (
           <div key={i} className="flex items-center gap-3 flex-shrink-0">

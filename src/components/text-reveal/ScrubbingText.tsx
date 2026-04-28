@@ -28,9 +28,9 @@ export default function ScrubbingText() {
           ease: 'power1.inOut',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 60%',
-            end: 'bottom 20%',
-            scrub: 0.5,
+            start: 'top 75%',
+            end: 'top 15%',
+            scrub: 1,
           },
         }
       )
@@ -39,7 +39,7 @@ export default function ScrubbingText() {
   )
 
   return (
-    <section ref={sectionRef} className="py-32 md:py-48 px-6 max-w-4xl mx-auto">
+    <section ref={sectionRef} className="py-20 md:py-48 px-6 max-w-4xl mx-auto">
       <p className="font-serif text-2xl md:text-4xl leading-relaxed text-espresso dark:text-warm-cream">
         {words.map((word, i) => (
           <span key={i} className="scrub-word">
