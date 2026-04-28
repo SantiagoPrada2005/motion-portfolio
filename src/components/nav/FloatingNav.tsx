@@ -16,17 +16,20 @@ export default function FloatingNav() {
   useEffect(() => {
     if (reduced) return
     if (open) {
-      gsap.fromTo(
-        '.nav-link',
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.1,
-          duration: 0.6,
-          ease: 'power3.out',
-        }
-      )
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.nav-link',
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.1,
+            duration: 0.6,
+            ease: 'power3.out',
+          }
+        )
+      })
+      return () => ctx.revert()
     }
   }, [open, reduced])
 
