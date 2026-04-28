@@ -53,8 +53,9 @@ export default function FloatingNav() {
           </div>
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden relative w-6 h-6 flex items-center justify-center"
+            className="md:hidden relative min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
             <span
               className={`absolute w-4 h-[1.5px] bg-espresso transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
@@ -71,7 +72,12 @@ export default function FloatingNav() {
       </nav>
 
       {open && (
-        <div className="fixed inset-0 z-30 backdrop-blur-3xl bg-black/80 flex items-center justify-center md:hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-30 backdrop-blur-3xl bg-black/80 flex items-center justify-center md:hidden"
+        >
           <ul className="flex flex-col items-center gap-8">
             {LINKS.map((link) => (
               <li key={link.label}>

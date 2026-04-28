@@ -28,6 +28,7 @@ const STACKED = [
 
 export default function CardStacking() {
   const sectionRef = useRef<HTMLElement>(null)
+  const triggersRef = useRef<ScrollTrigger[]>([])
   const reduced = useReducedMotion()
 
   useEffect(() => {
@@ -36,10 +37,12 @@ export default function CardStacking() {
     const cards = gsap.utils.toArray<HTMLElement>('.stack-card')
     if (!cards.length) return
 
+    const triggers: ScrollTrigger[] = []
+
     cards.forEach((card, i) => {
       if (i === 0) return
 
-      ScrollTrigger.create({
+      const st = ScrollTrigger.create({
         trigger: card,
         start: 'top 70%',
         end: 'top 30%',
@@ -60,9 +63,13 @@ export default function CardStacking() {
           })
         },
       })
+
+      triggers.push(st)
     })
 
-    return () => ScrollTrigger.getAll().forEach((st) => st.kill())
+    triggersRef.current = triggers
+
+    return () => triggers.forEach((st) => st.kill())
   }, [reduced])
 
   return (

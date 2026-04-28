@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react'
+import { gsap } from '../../lib/gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
@@ -27,6 +28,10 @@ export default function HorizontalGallery() {
       end: () => `+=${gallery.scrollWidth - window.innerWidth}`,
       pin: true,
       scrub: 1,
+      animation: gsap.to(gallery, {
+        x: () => -(gallery.scrollWidth - window.innerWidth),
+        ease: 'none',
+      }),
     })
 
     return () => st.kill()

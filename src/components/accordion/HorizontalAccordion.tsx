@@ -42,10 +42,21 @@ export default function HorizontalAccordion() {
         {PANELS.map((panel) => (
           <div
             key={panel.id}
+            tabIndex={0}
+            role="button"
+            aria-expanded={active === panel.id}
             onMouseEnter={() => setActive(panel.id)}
             onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(panel.id)}
+            onBlur={() => setActive(null)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setActive(active === panel.id ? null : panel.id)
+              }
+            }}
             onClick={() => setActive(active === panel.id ? null : panel.id)}
-            className={`relative overflow-hidden rounded-[2rem] p-1.5 bg-warm-stone/30 ring-1 ring-warm-border/40 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer ${
+            className={`relative overflow-hidden rounded-[2rem] p-1.5 bg-warm-stone/30 ring-1 ring-warm-border/40 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-gold ${
               active === panel.id ? 'md:flex-[3] flex-[1]' : 'md:flex-[1] flex-[1]'
             }`}
           >
@@ -53,6 +64,7 @@ export default function HorizontalAccordion() {
               <img
                 src={panel.image}
                 alt={panel.label}
+                loading="lazy"
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                   active === panel.id ? 'opacity-15' : 'opacity-0'
                 }`}
